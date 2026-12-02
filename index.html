@@ -136,16 +136,6 @@
         <figcaption>Clean and protected inputs are compared on the same image-to-video task. Original supplementary video, compressed for web playback.</figcaption>
       </figure>
       <div class="subsection-heading">
-        <h3>Across different I2V architectures</h3>
-        <p>The paper evaluates CogVideoX-5B, LTX-Video-2B, and OpenSora 1.2, which use different attention architectures.</p>
-      </div>
-      <figure class="paper-figure cross-model">
-        <a class="figure-link" href="assets/cross-model-results.png" data-figure aria-label="Enlarge cross-model results">
-          <img src="assets/cross-model-results.png" width="1111" height="774" loading="lazy" alt="Clean and protected inputs and generated frames for CogVideoX, LTX-Video, and OpenSora. Protected generations depart from source content in different ways.">
-        </a>
-        <figcaption>Each example pairs clean and protected inputs with generated frames. The form of the change varies by architecture; the common goal is less faithful preservation of source visual content.</figcaption>
-      </figure>
-      <div class="subsection-heading">
         <h3>Measuring source preservation</h3>
         <p>White-box results on 100 VBench image-prompt pairs. Lower scores indicate reduced source preservation for these metrics, not universally better video quality.</p>
       </div>
@@ -185,14 +175,6 @@
         </a>
         <figcaption>CogVideoX qualitative ablation with source-divergent auxiliary latents. The two losses address complementary parts of source grounding.</figcaption>
       </figure>
-    </section>
-
-    <section class="section discussion" id="discussion">
-      <div class="section-heading">
-        <p class="eyebrow">Scope</p>
-        <h2>A proactive defense, not a guarantee</h2>
-      </div>
-      <p>Some examples retain partial source content, and iterative optimization through a large I2V model remains computationally expensive. The paper discusses these failure cases and explores a universal-perturbation extension. I2V-DETACH is a step toward source-image protection, not a claim that all unauthorized generation can be prevented.</p>
     </section>
 
     <section class="citation section" id="citation">
