@@ -3,33 +3,33 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="I2V-DETACH prevents unauthorized image-to-video generation through source grounding detachment.">
-  <meta property="og:title" content="I2V-DETACH">
+  <meta name="description" content="I2V-DETACH: protecting images from unauthorized video generation by weakening source-to-video grounding. NeurIPS 2026.">
+  <meta property="og:title" content="I2V-DETACH | NeurIPS 2026">
   <meta property="og:description" content="Source Grounding Detachment for Unauthorized Image-to-Video Generation">
-  <meta property="og:image" content="assets/qualitative-poster.jpg">
+  <meta property="og:image" content="https://chanhuilee1111.github.io/I2V-DETACH/assets/motivation.png">
+  <meta property="og:url" content="https://chanhuilee1111.github.io/I2V-DETACH/">
   <meta property="og:type" content="website">
   <title>I2V-DETACH | NeurIPS 2026</title>
-  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="styles.css?v=20261202">
   <script src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js" defer></script>
-  <script src="site.js" defer></script>
+  <script src="site.js?v=20261202" defer></script>
 </head>
 <body>
   <nav class="site-nav" aria-label="Primary navigation">
     <a class="wordmark" href="#top">I2V-DETACH</a>
     <div class="nav-links">
-      <a href="#results">Results</a>
+      <a href="#motivation">Motivation</a>
       <a href="#method">Method</a>
+      <a href="#results">Results</a>
       <a href="#citation">Citation</a>
     </div>
   </nav>
-
   <main id="top">
     <header class="hero">
       <div class="hero-inner">
         <p class="venue">NeurIPS 2026</p>
         <h1>I2V-DETACH</h1>
         <p class="paper-title">Source Grounding Detachment for Unauthorized Image-to-Video Generation</p>
-
         <div class="authors" aria-label="Authors">
           <a href="https://chanhuilee1111.github.io/" target="_blank" rel="noopener">Chanhui Lee<sup>1</sup></a>
           <a href="https://yeonghwansong.github.io/" target="_blank" rel="noopener">Yeonghwan Song<sup>2</sup></a>
@@ -37,92 +37,169 @@
           <a href="https://jeanyson.github.io/" target="_blank" rel="noopener">Jeany Son<sup>1</sup></a>
         </div>
         <p class="affiliations"><span><sup>1</sup>POSTECH</span><span><sup>2</sup>GIST</span></p>
-
         <div class="hero-actions">
-          <a class="button button-primary" href="https://arxiv.org/abs/2610.23287" target="_blank" rel="noopener">
-            <i data-lucide="file-text" aria-hidden="true"></i>
-            Paper
-          </a>
-          <a class="button button-secondary" href="https://github.com/ChanhuiLee1111/I2V-DETACH-code" target="_blank" rel="noopener">
-            <i data-lucide="github" aria-hidden="true"></i>
-            Code
-          </a>
+          <a class="button button-primary" href="https://arxiv.org/abs/2610.23287" target="_blank" rel="noopener"><i data-lucide="file-text" aria-hidden="true"></i>Paper</a>
+          <a class="button button-secondary" href="https://github.com/ChanhuiLee1111/I2V-DETACH-code" target="_blank" rel="noopener"><i data-lucide="github" aria-hidden="true"></i>Code</a>
         </div>
+        <p class="takeaway">Protect the source image by weakening its hold on video generation.</p>
       </div>
     </header>
 
-    <section class="results section" id="results">
-      <div class="section-heading">
-        <p class="section-index">01</p>
-        <div>
-          <h2>Qualitative results</h2>
-          <p>Comparisons across clean generation and image-immunization baselines on CogVideoX-5B.</p>
-        </div>
-      </div>
-
-      <div class="video-frame">
-        <video controls autoplay muted loop playsinline preload="metadata" poster="assets/qualitative-poster.jpg">
-          <source src="assets/qualitative-results.mp4" type="video/mp4">
-          Your browser does not support the video element.
-        </video>
-      </div>
-      <p class="caption">I2V-DETACH reduces faithful source-content preservation instead of treating generic video degradation as the primary defense objective.</p>
+    <section class="teaser section" aria-label="Research overview">
+      <figure class="paper-figure">
+        <a class="figure-link" href="assets/motivation.png" data-figure aria-label="Enlarge source grounding comparison">
+          <img src="assets/motivation.png" width="1592" height="713" alt="Clean and protected generations on CogVideoX and LTX-Video. Baselines can retain recognizable source content despite degraded video; I2V-DETACH examples depart from it." fetchpriority="high">
+        </a>
+        <figcaption><strong>Video degradation is not the same as image protection.</strong> A video may lose fidelity while still revealing the source subject. I2V-DETACH instead targets the preservation of source content.</figcaption>
+      </figure>
     </section>
 
-    <section class="abstract section" id="abstract">
+    <section class="section" id="motivation">
       <div class="section-heading">
-        <p class="section-index">02</p>
-        <div>
-          <h2>Abstract</h2>
-        </div>
+        <p class="eyebrow">Motivation</p>
+        <h2>What should image protection actually prevent?</h2>
       </div>
-      <div class="prose">
-        <p>Image-conditioned video generation makes it easy to animate a single reference image, but also creates risks of unauthorized use. Existing image-immunization methods often focus on degrading visual quality or temporal coherence while recognizable source content can remain in the generated video.</p>
-        <p>I2V-DETACH reframes protection as source grounding detachment. It weakens source-to-video cue propagation while strengthening interactions among video latents, shifting denoising away from source-dominated retrieval. Across diverse diffusion architectures, the method reduces source-content preservation and exhibits strong black-box transferability.</p>
+      <p class="lead">A single photo can now become a convincing video, even without its owner's consent. Image immunization adds a small perturbation before the photo is shared, aiming to make that unauthorized use less faithful to the original.</p>
+      <div class="comparison-grid">
+        <article>
+          <h3>The limitation: source content can survive</h3>
+          <p>Prior defenses can disrupt motion, temporal coherence, or visual fidelity. But I2V models repeatedly consult the reference image during denoising, so recognizable identity, appearance, and structure may remain despite those artifacts.</p>
+        </article>
+        <article>
+          <h3>Our goal: weaken source grounding</h3>
+          <p>We focus on the pathway that carries source-image information into the video. Rather than using output degradation as a proxy for protection, we optimize for reduced preservation of the protected source content.</p>
+        </article>
       </div>
+      <p class="research-question">Can we make video denoising rely less on the protected source image?</p>
     </section>
 
-    <section class="method section" id="method">
+    <section class="section" id="method">
       <div class="section-heading">
-        <p class="section-index">03</p>
-        <div>
-          <h2>Source grounding detachment</h2>
-          <p>Three components redirect denoising away from the protected source image.</p>
-        </div>
+        <p class="eyebrow">Method</p>
+        <h2>Detach the source. Reinforce video-side interactions.</h2>
       </div>
-
+      <p class="lead">I2V-DETACH optimizes the source-image perturbation while keeping the video model frozen. Two complementary attention objectives redirect denoising away from source-dominated retrieval.</p>
+      <figure class="paper-figure">
+        <a class="figure-link" href="assets/framework.png" data-figure aria-label="Enlarge I2V-DETACH framework">
+          <img src="assets/framework.png" width="997" height="435" loading="lazy" alt="I2V-DETACH framework: source-divergent video latents provide signals for source-video decoupling and intra-video coupling, which update an image perturbation through a frozen denoiser.">
+        </a>
+        <figcaption>The source-image perturbation is optimized using source-related auxiliary video latents. The objective suppresses video-to-source retrieval and promotes interactions among video tokens.</figcaption>
+      </figure>
       <div class="method-grid">
         <article>
-          <p class="step-number">01</p>
           <h3>Source-divergent latents</h3>
-          <p>Construct source-oriented video latents that remain informative while moving away from a source-preserving trajectory.</p>
+          <p>Auxiliary latents start from the source but progressively move away from exact source copies. They provide useful grounding signals without relying on random, source-unrelated video states.</p>
         </article>
         <article>
-          <p class="step-number">02</p>
           <h3>Source-video decoupling</h3>
-          <p>Suppress pre-softmax attention logits from video queries to source-conditioning keys.</p>
+          <p>Minimize attention logits from video queries to source-conditioning keys, weakening the direct retrieval of protected image cues.</p>
         </article>
         <article>
-          <p class="step-number">03</p>
           <h3>Intra-video coupling</h3>
-          <p>Strengthen video-side interactions so denoising relies less on repeated retrieval from the source image.</p>
+          <p>Maximize attention logits among video tokens, encouraging video-side interactions instead of repeatedly returning to the source as an anchor.</p>
         </article>
       </div>
+      <div class="objective" aria-label="Optimization objective">
+        <span>L<sub>SGD</sub> = L<sub>SVD</sub> + &lambda; L<sub>IVC</sub></span>
+        <p>The paper uses &lambda; = 1 and an image perturbation budget of 8/255 in the main experiments.</p>
+      </div>
+    </section>
+
+    <section class="section" id="analysis">
+      <div class="section-heading">
+        <p class="eyebrow">Inside the model</p>
+        <h2>How does attention change?</h2>
+      </div>
+      <p class="lead">Attention maps reveal where video tokens retrieve information. In the paper's diagnostic pass, the same clean-source video latents are used to compare conditioning from clean and immunized images.</p>
+      <figure class="paper-figure">
+        <a class="figure-link" href="assets/attention.png" data-figure aria-label="Enlarge attention analysis">
+          <img src="assets/attention.png" width="1461" height="514" loading="lazy" alt="Frame and token attention maps for clean conditioning and immunization methods. Blue outlines mark source retrieval, and red outlines mark video-side interactions. I2V-DETACH reduces source attention.">
+        </a>
+        <figcaption><strong>Less source retrieval, stronger video-side interactions.</strong> The source-conditioning region becomes less salient with I2V-DETACH, consistent with its objectives. These are attention visualizations, not generated output frames.</figcaption>
+      </figure>
+    </section>
+
+    <section class="section" id="results">
+      <div class="section-heading">
+        <p class="eyebrow">Results</p>
+        <h2>From source-grounded to source-detached generation</h2>
+      </div>
+      <p class="lead">The supplementary video compares clean generation and immunization baselines on CogVideoX-5B. The key question is whether the source subject and appearance remain recognizable, not simply whether motion becomes unstable.</p>
+      <figure class="paper-figure">
+        <div class="video-frame">
+          <video controls muted loop playsinline preload="metadata" poster="assets/qualitative-poster.jpg" aria-label="Qualitative comparison on CogVideoX-5B">
+            <source src="assets/qualitative-results.mp4" type="video/mp4">
+            <source src="assets/qualitative-results.webm" type="video/webm">
+            <a href="assets/qualitative-results.mp4">Download the qualitative comparison video</a>.
+          </video>
+        </div>
+        <figcaption>Clean and protected inputs are compared on the same image-to-video task. Original supplementary video, compressed for web playback.</figcaption>
+      </figure>
+      <div class="subsection-heading">
+        <h3>Across different I2V architectures</h3>
+        <p>The paper evaluates CogVideoX-5B, LTX-Video-2B, and OpenSora 1.2, which use different attention architectures.</p>
+      </div>
+      <figure class="paper-figure cross-model">
+        <a class="figure-link" href="assets/cross-model-results.png" data-figure aria-label="Enlarge cross-model results">
+          <img src="assets/cross-model-results.png" width="1111" height="774" loading="lazy" alt="Clean and protected inputs and generated frames for CogVideoX, LTX-Video, and OpenSora. Protected generations depart from source content in different ways.">
+        </a>
+        <figcaption>Each example pairs clean and protected inputs with generated frames. The form of the change varies by architecture; the common goal is less faithful preservation of source visual content.</figcaption>
+      </figure>
+      <div class="subsection-heading">
+        <h3>Measuring source preservation</h3>
+        <p>White-box results on 100 VBench image-prompt pairs. Lower scores indicate reduced source preservation for these metrics, not universally better video quality.</p>
+      </div>
+      <div class="model-tabs" role="tablist" aria-label="Evaluation model">
+        <button type="button" role="tab" id="tab-cog" aria-controls="panel-results" aria-selected="true" data-model="cog">CogVideoX</button>
+        <button type="button" role="tab" id="tab-ltx" aria-controls="panel-results" aria-selected="false" tabindex="-1" data-model="ltx">LTX-Video</button>
+        <button type="button" role="tab" id="tab-open" aria-controls="panel-results" aria-selected="false" tabindex="-1" data-model="open">OpenSora 1.2</button>
+      </div>
+      <div class="table-panel" role="tabpanel" id="panel-results" aria-labelledby="tab-cog" tabindex="0">
+        <table>
+          <caption>CogVideoX: source-preservation metrics (paper, Table 1)</caption>
+          <thead><tr><th scope="col">Method</th><th scope="col"><abbr title="I2V Subject">IS</abbr></th><th scope="col"><abbr title="Subject Consistency">SC</abbr></th><th scope="col"><abbr title="DINO Similarity">DS</abbr></th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Clean</th><td>97.28</td><td>94.83</td><td>89.17</td></tr>
+            <tr><th scope="row">EditShield</th><td>95.97</td><td>93.77</td><td>86.09</td></tr>
+            <tr><th scope="row">AdvPaint</th><td>93.27</td><td>89.90</td><td>78.42</td></tr>
+            <tr><th scope="row">I2VGuard</th><td>94.39</td><td>92.52</td><td>82.99</td></tr>
+            <tr class="ours"><th scope="row">I2V-DETACH</th><td>86.39</td><td>80.63</td><td>65.54</td></tr>
+            <tr class="purification"><th scope="row">Anti-I2V*</th><td>93.13</td><td>92.42</td><td>82.34</td></tr>
+            <tr class="ours"><th scope="row">I2V-DETACH*</th><td><strong>83.52</strong></td><td><strong>78.30</strong></td><td><strong>63.33</strong></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="table-note">IS: I2V Subject. SC: Subject Consistency. DS: source-to-frame DINO Similarity. * denotes purification-aware optimization. Bold marks the lowest score in each column. Video quality, purification robustness, human evaluation, and black-box transfer are reported separately in the <a href="https://arxiv.org/html/2610.23287v1#S5" target="_blank" rel="noopener">paper</a>.</p>
+      <noscript><p>Results for all three models are available in Table 1 of the <a href="https://arxiv.org/abs/2610.23287">paper</a>.</p></noscript>
+    </section>
+
+    <section class="section" id="ablation">
+      <div class="section-heading">
+        <p class="eyebrow">Ablation</p>
+        <h2>Why use both objectives?</h2>
+      </div>
+      <p class="lead">Decoupling alone can leave source-like identity cues; coupling alone can change video dynamics without sufficiently detaching the source. Their combination gives stronger source detachment in the paper's ablation.</p>
+      <figure class="paper-figure">
+        <a class="figure-link" href="assets/loss-ablation.png" data-figure aria-label="Enlarge loss ablation comparison">
+          <img src="assets/loss-ablation.png" width="1376" height="295" loading="lazy" alt="CogVideoX ablation: clean generation, source-video decoupling alone, intra-video coupling alone, and their combination. The combined objective changes source identity and appearance more strongly.">
+        </a>
+        <figcaption>CogVideoX qualitative ablation with source-divergent auxiliary latents. The two losses address complementary parts of source grounding.</figcaption>
+      </figure>
+    </section>
+
+    <section class="section discussion" id="discussion">
+      <div class="section-heading">
+        <p class="eyebrow">Scope</p>
+        <h2>A proactive defense, not a guarantee</h2>
+      </div>
+      <p>Some examples retain partial source content, and iterative optimization through a large I2V model remains computationally expensive. The paper discusses these failure cases and explores a universal-perturbation extension. I2V-DETACH is a step toward source-image protection, not a claim that all unauthorized generation can be prevented.</p>
     </section>
 
     <section class="citation section" id="citation">
-      <div class="section-heading">
-        <p class="section-index">04</p>
-        <div>
-          <h2>Citation</h2>
-        </div>
-      </div>
-
+      <div class="section-heading"><p class="eyebrow">Reference</p><h2>Citation</h2></div>
       <div class="citation-block">
-        <button class="copy-button" type="button" data-copy-bibtex aria-label="Copy BibTeX" title="Copy BibTeX">
-          <i data-lucide="copy" aria-hidden="true"></i>
-          <span>Copy BibTeX</span>
-        </button>
+        <button class="copy-button" type="button" data-copy-bibtex aria-label="Copy BibTeX" title="Copy BibTeX"><i data-lucide="copy" aria-hidden="true"></i></button>
+        <span class="copy-status" role="status" aria-live="polite"></span>
         <pre id="bibtex"><code>@inproceedings{lee2026i2vdetach,
   title={I2V-DETACH: Source Grounding Detachment for Unauthorized Image-to-Video Generation},
   author={Lee, Chanhui and Song, Yeonghwan and Kang, Yewon and Son, Jeany},
@@ -132,10 +209,17 @@
       </div>
     </section>
   </main>
-
-  <footer>
-    <p>I2V-DETACH · NeurIPS 2026</p>
-    <a href="#top">Back to top</a>
-  </footer>
+  <dialog class="figure-dialog" aria-labelledby="figure-dialog-title">
+    <div class="dialog-toolbar">
+      <h2 id="figure-dialog-title">Paper figure</h2>
+      <div class="dialog-actions">
+        <a class="icon-button" data-original target="_blank" rel="noopener" title="Open original image" aria-label="Open original image"><i data-lucide="external-link" aria-hidden="true"></i></a>
+        <button class="icon-button" type="button" data-close-figure title="Close figure" aria-label="Close figure"><i data-lucide="x" aria-hidden="true"></i></button>
+      </div>
+    </div>
+    <div class="dialog-image"><img alt=""></div>
+    <p class="dialog-caption"></p>
+  </dialog>
+  <footer><p>I2V-DETACH &middot; NeurIPS 2026</p><a href="#top">Back to top</a></footer>
 </body>
 </html>
